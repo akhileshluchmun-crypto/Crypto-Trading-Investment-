@@ -1,0 +1,4 @@
+Yudhish,Bitcoin,10.0
+Yudhish,Ethereum,3.0
+Yudhish,Gold,6.0
+Yudhish,Silver,9.0

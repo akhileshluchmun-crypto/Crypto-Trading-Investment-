@@ -1,0 +1,32 @@
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Accounts (
+    ID INTEGER PRIMARY KEY AUTOINCREMENT,  
+    username TEXT NOT NULL UNIQUE,         
+    password TEXT NOT NULL,                
+    balance REAL NOT NULL DEFAULT 0.0      
+);
+""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Portfolio (
+    ID INTEGER PRIMARY KEY AUTOINCREMENT,  
+    username TEXT NOT NULL,                
+    asset_name TEXT NOT NULL,              
+    quantity REAL NOT NULL,                
+    FOREIGN KEY (username) REFERENCES Accounts (username),
+    UNIQUE (username, asset_name)          
+);
+""")
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS Transactions(
+    ID INTEGER PRIMARY KEY AUTOINCREMENT,       
+    username TEXT NOT NULL,                     
+    asset_name TEXT NOT NULL,                   
+    quantity REAL NOT NULL,                     
+    action TEXT NOT NULL,                       
+    date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,   
+    FOREIGN KEY (username) REFERENCES Accounts (username)
+
+);
+""")
